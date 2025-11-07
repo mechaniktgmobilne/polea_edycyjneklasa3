@@ -24,7 +24,19 @@ public class MainActivity extends AppCompatActivity {
         TextView textView = findViewById(R.id.textView);
         Button button =findViewById(R.id.button);
         EditText editText = findViewById(R.id.editTextNumber);
-
+switch2.setOnCheckedChangeListener(
+        new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                if(b){
+                    textView.setText("włączony");
+                }
+                else{
+                    textView.setText("wyłączony");
+                }
+            }
+        }
+);
 
     }
     //https://pastebin.com/jBbuHa4f
