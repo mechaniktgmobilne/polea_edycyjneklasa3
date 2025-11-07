@@ -22,30 +22,47 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         Switch switch2 = findViewById(R.id.switch1);
         TextView textView = findViewById(R.id.textView);
-        Button button =findViewById(R.id.button);
+        Button button = findViewById(R.id.button);
         EditText editText = findViewById(R.id.editTextNumber);
-switch2.setOnCheckedChangeListener(
-        new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if(b){
-                    textView.setText("włączony");
+        switch2.setOnCheckedChangeListener(
+                new CompoundButton.OnCheckedChangeListener() {
+                    @Override
+                    public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                        if (b) {
+                            textView.setText("włączony");
+                        } else {
+                            textView.setText("wyłączony");
+                        }
+                    }
                 }
-                else{
-                    textView.setText("wyłączony");
+        );
+        button.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        String liczbaTekstowo = editText.getText().toString();
+                        button.setText(liczbaTekstowo);
+                    }
                 }
-            }
-        }
-);
-button.setOnClickListener(
-        new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String liczbaTekstowo = editText.getText().toString();
-                button.setText(liczbaTekstowo);
-            }
-        }
-);
+        );
+        editText.addTextChangedListener(
+                new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                        textView.setText(charSequence.toString());
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable editable) {
+
+                    }
+                }
+        );
     }
-    //https://pastebin.com/jBbuHa4f
+
 }
