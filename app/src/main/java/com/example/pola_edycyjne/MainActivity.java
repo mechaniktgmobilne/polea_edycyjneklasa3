@@ -37,7 +37,15 @@ switch2.setOnCheckedChangeListener(
             }
         }
 );
-
+button.setOnClickListener(
+        new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String liczbaTekstowo = editText.getText().toString();
+                button.setText(liczbaTekstowo);
+            }
+        }
+);
     }
     //https://pastebin.com/jBbuHa4f
 }
